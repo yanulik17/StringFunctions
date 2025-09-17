@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 int strlen(const char *s);
+int puts(const char* s);
 
 int strlen(const char *s) {
     int length;
