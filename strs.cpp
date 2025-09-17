@@ -2,6 +2,7 @@
 
 int strlen(const char *s);
 int puts(const char* s);
+const char* strchr(const char* str, int ch);
 
 int strlen(const char *s) {
     int length;
@@ -13,8 +14,6 @@ int strlen(const char *s) {
     return length;
 }
 
-int puts(const char* s);
-
 int puts(const char* s) {
     for (int i = 0; i < strlen(s); i++) {
         printf("%c", *(s+i));
@@ -24,11 +23,21 @@ int puts(const char* s) {
     return 0;
 }
 
+const char* strchr(const char* str, int ch) {
+    for (int i = 0; i < strlen(str); i++) {
+        if (*(str+i) == ch) {
+            return str+i;
+        }
+    }
+    return NULL;
+}
+
 int main() {
-    const char str[] = "abc";
+    const char str[] = "abc bc";
 
     printf("%d\n", strlen(str));
     puts(str);
+    printf("%d\n", *strchr(str, 98));
 
     return 0;
 }
